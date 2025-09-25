@@ -20,6 +20,12 @@ Let's build a counter.
 
 ### Part A: Static Display
 
+Add route to `router.ex` in the live scope:
+
+```elixir
+live "/counter", CounterLive
+```
+
 Create file: `lib/pizza_tracker_web/live/counter_live.ex`
 
 ```elixir
@@ -38,12 +44,6 @@ defmodule PizzaTrackerWeb.CounterLive do
     """
   end
 end
-```
-
-Add route to `router.ex` in the live scope:
-
-```elixir
-live "/counter", CounterLive
 ```
 
 ### Part B: Make It Interactive
@@ -85,7 +85,7 @@ end
 
 ---
 
-## Challenge 2: Pizza Order Form (15 min)
+## Challenge 2: Pizza Order Form
 
 Transform the counter into a pizza ordering system with a form.
 
@@ -117,21 +117,22 @@ end
 
 Add this form to your render:
 
-```html
-<form phx-submit="order_pizza" phx-change="validate">
-  <input type="text" name="name" value="{@name}" placeholder="Your name" />
+<.form for={%{}} phx-submit="order_pizza" phx-change="validate">
+<.input type="text" name="name" value={@name} placeholder="Your name" />
 
-  <select name="pizza_type" value="{@pizza_type}">
-    <option value="pepperoni">Pepperoni</option>
-    <option value="cheese">Cheese</option>
-    <option value="hawaiian">Hawaiian</option>
-  </select>
+<.input type="select" name="pizza_type" value={@pizza_type} options={[
+{"Pepperoni", "pepperoni"},
+{"Cheese", "cheese"},
+{"Hawaiian", "hawaiian"}
+]} />
 
-  <button type="submit">Order Pizza</button>
-</form>
+<.button type="submit">Order Pizza</.button>
+</.form>
 
 <!-- Show error if present -->
+
 <%= if @error do %>
+
 <p style="color: red;"><%= @error %></p>
 <% end %>
 
